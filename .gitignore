@@ -1,0 +1,62 @@
+.phpunit.cache
+/node_modules
+/public/hot
+/public/storage
+/public/build
+/storage/*.key
+/storage/logs
+/storage/mail
+/storage/framework/sessions
+/storage/framework/cache
+/storage/framework/views
+/storage/debugbar
+/vendor
+.env
+.env.backup
+.env.local
+.env.*.local
+.env.production
+.phpactor.json
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+.DS_Store
+.idea
+.vscode
+*.swp
+*.swo
+*~
+.fleet
+.nova
+.zed
+*.jso
+n
+.editorconfig
+
+# Temporary API response files
+actionsearch.json
+railwayactionsearch.json
+railwaydesc.json
+railway_org.json
+railway_org2.json
+search.json
+temp.json
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+test-results/
+
+# Build artifacts
+dist/
+build/

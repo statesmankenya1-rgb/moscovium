@@ -1,0 +1,28 @@
+{
+  "services": [
+    {
+      "build": {
+        "builder": "Dockerfile"
+      },
+      "startCommand": "sh -c \"php-fpm -D && nginx -g 'daemon off;'\"",
+      "env": {
+        "APP_URL": "",
+        "APP_ENV": "production",
+        "APP_DEBUG": "false",
+        "APP_KEY": "",
+        "DB_CONNECTION": "mysql",
+        "DB_HOST": "",
+        "DB_PORT": "3306",
+        "DB_DATABASE": "",
+        "DB_USERNAME": "",
+        "DB_PASSWORD": "",
+        "MAIL_MAILER": "log",
+        "FILESYSTEM_DISK": "local",
+        "QUEUE_CONNECTION": "database",
+        "PAYSTACK_PUBLIC_KEY": "",
+        "PAYSTACK_SECRET_KEY": "",
+        "PAYSTACK_WEBHOOK_SECRET": ""
+      }
+    }
+  ]
+}
