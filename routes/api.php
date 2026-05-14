@@ -70,9 +70,15 @@ Route::middleware(['auth:sanctum', 'seller'])->group(function () {
     Route::get('/seller/analytics', [SellerController::class, 'analytics']);
 });
 
-// Admin routes (optional)
+// Admin routes
 Route::middleware(['auth:sanctum', 'admin'])->group(function () {
-    Route::get('/admin/users', [\App\Http\Controllers\AdminController::class, 'users']);
-    Route::get('/admin/orders', [OrderController::class, 'allOrders']);
-    Route::post('/admin/products/{product}/approve', [ProductController::class, 'approve']);
+    Route::get('/admin/dashboard', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'index']);
+    Route::get('/admin/users', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'getUsers']);
+    Route::put('/admin/users/{user}/ban', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'banUser']);
+    Route::post('/admin/sellers/{seller}/approve', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'approveSeller']);
+    Route::get('/admin/orders/stats', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'getOrderStats']);
+    Route::get('/admin/revenue/stats', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'getRevenueStats']);
+    Route::get('/admin/sellers/top', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'getTopSellers']);
+    Route::get('/admin/products/top', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'getTopProducts']);
+    Route::get('/admin/transactions/recent', [\App\Http\Controllers\Admin\AdminDashboardController::class, 'getRecentTransactions']);
 });
